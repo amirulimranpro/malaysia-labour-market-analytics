@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "malaysia_labour_market"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bcc675a0-3168-42ab-9f92-4f4c2c9f7cea"
+  }
+}

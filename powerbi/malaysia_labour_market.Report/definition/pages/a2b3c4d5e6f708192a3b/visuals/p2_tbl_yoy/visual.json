@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "p2_tbl_yoy",
+  "position": {
+    "x": 640,
+    "y": 432,
+    "z": 4200,
+    "width": 624,
+    "height": 240,
+    "tabOrder": 4200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_state"
+                    }
+                  },
+                  "Property": "state_name"
+                }
+              },
+              "queryRef": "dim_state.state_name",
+              "nativeQueryRef": "State / Territory",
+              "displayName": "State / Territory"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Formal Median Wage (RM)"
+                }
+              },
+              "queryRef": "_Measures.State Formal Median Wage (RM)",
+              "nativeQueryRef": "Median (RM)",
+              "displayName": "Median (RM)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Formal Wage YoY (%)"
+                }
+              },
+              "queryRef": "_Measures.State Formal Wage YoY (%)",
+              "nativeQueryRef": "YoY Growth (%)",
+              "displayName": "YoY Growth (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Premium vs National (RM)"
+                }
+              },
+              "queryRef": "_Measures.State Premium vs National (RM)",
+              "nativeQueryRef": "vs Malaysia",
+              "displayName": "vs Malaysia"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Formal Employees (Latest Snapshot)"
+                }
+              },
+              "queryRef": "_Measures.Formal Employees (Latest Snapshot)",
+              "nativeQueryRef": "Employees",
+              "displayName": "Employees"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "State Formal Wage YoY (%)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'State Formal Wage Growth (YoY %) & Workforce Size'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranked by YoY % growth (Jun 2026: Putrajaya +5.30%, Johor +4.88%, KL +4.45%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

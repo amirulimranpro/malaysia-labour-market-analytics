@@ -1,0 +1,19 @@
+relationship b2ad00f8-08e6-56ee-8ea2-895298dcb298
+	fromColumn: fact_lfs_monthly.date
+	toColumn: dim_date.date_key
+
+relationship c67055b3-d66f-5e9f-a82d-1865ccfb1f82
+	fromColumn: fact_formal_wages_monthly.date
+	toColumn: dim_date.date_key
+
+relationship 1b867e79-2310-586b-9b26-e1d814a18178
+	fromColumn: fact_formal_wages_monthly.state_code
+	toColumn: dim_state.state_code
+
+relationship a63e6fe5-6f32-5a49-bc2f-8c69a9534365
+	fromColumn: fact_annual_wages_state_sex.date
+	toColumn: dim_date.date_key
+
+relationship acea5cab-ecac-58f8-970e-e909622a8982
+	fromColumn: fact_annual_wages_state_sex.state_code
+	toColumn: dim_state.state_code

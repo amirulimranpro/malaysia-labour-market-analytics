@@ -1,0 +1,339 @@
+table _Measures
+	lineageTag: 32d42667-1ec1-581a-abab-6e69bee1eaff
+
+	measure 'Unemployment Rate (%)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			RETURN
+			IF(NOT ISBLANK(LatestDate), CALCULATE(MAX(fact_lfs_monthly[u_rate]), fact_lfs_monthly[date] = LatestDate) / 100)
+		formatString: 0.0%
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: 411ae62d-a67b-5513-8558-aeca5fe352e7
+
+	measure 'Unemployment Rate YoY (pp)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			VAR PrevYearDate = IF(NOT ISBLANK(LatestDate), EDATE(LatestDate, -12))
+			VAR CurrRate = CALCULATE(MAX(fact_lfs_monthly[u_rate]), fact_lfs_monthly[date] = LatestDate)
+			VAR PrevRate = CALCULATE(MAX(fact_lfs_monthly[u_rate]), REMOVEFILTERS(dim_date), fact_lfs_monthly[date] = PrevYearDate)
+			RETURN
+			IF(NOT ISBLANK(CurrRate) && NOT ISBLANK(PrevRate), CurrRate - PrevRate)
+		formatString: +0.00" pp";-0.00" pp";0.00" pp"
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: d7eb4652-c591-5d19-8146-2053503c2ab9
+
+	measure 'Employed Persons (Thousands)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			RETURN
+			IF(NOT ISBLANK(LatestDate), CALCULATE(MAX(fact_lfs_monthly[lf_employed]), fact_lfs_monthly[date] = LatestDate))
+		formatString: #,##0.0
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: ad7165c9-f452-534e-97e4-bfbc284d082a
+
+	measure 'Employed Persons YoY (%)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			VAR PrevYearDate = IF(NOT ISBLANK(LatestDate), EDATE(LatestDate, -12))
+			VAR CurrEmp = CALCULATE(MAX(fact_lfs_monthly[lf_employed]), fact_lfs_monthly[date] = LatestDate)
+			VAR PrevEmp = CALCULATE(MAX(fact_lfs_monthly[lf_employed]), REMOVEFILTERS(dim_date), fact_lfs_monthly[date] = PrevYearDate)
+			RETURN
+			DIVIDE(CurrEmp - PrevEmp, PrevEmp)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: d4241b68-b2c1-5269-af08-8b627c7f3b48
+
+	measure 'Labour Force (Thousands)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			RETURN
+			IF(NOT ISBLANK(LatestDate), CALCULATE(MAX(fact_lfs_monthly[lf]), fact_lfs_monthly[date] = LatestDate))
+		formatString: #,##0.0
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: a230c93f-f4ea-5d09-bb62-9ac13a03f199
+
+	measure 'Unemployed Persons (Thousands)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			RETURN
+			IF(NOT ISBLANK(LatestDate), CALCULATE(MAX(fact_lfs_monthly[lf_unemployed]), fact_lfs_monthly[date] = LatestDate))
+		formatString: #,##0.0
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: a8a1fff0-2392-5e2a-9d54-c4935a3b399d
+
+	measure 'Participation Rate (%)' =
+			VAR LatestDate = MAX(fact_lfs_monthly[date])
+			RETURN
+			IF(NOT ISBLANK(LatestDate), CALCULATE(MAX(fact_lfs_monthly[p_rate]), fact_lfs_monthly[date] = LatestDate) / 100)
+		formatString: 0.0%
+		displayFolder: 01. Labour Force (LFS)
+		lineageTag: 4949fe03-dee8-546d-9ccd-c7b8c8209d13
+
+	measure 'National Formal Median Wage (RM)' =
+			VAR LatestDate = CALCULATE(MAX(fact_formal_wages_monthly[date]), REMOVEFILTERS(dim_state))
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_formal_wages_monthly[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[is_national] = 1,
+					fact_formal_wages_monthly[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: 4cce895f-fb87-57c3-90e4-cd12f8046a51
+
+	measure 'National Formal Wage YoY (%)' =
+			VAR LatestDate = CALCULATE(MAX(fact_formal_wages_monthly[date]), REMOVEFILTERS(dim_state))
+			VAR PrevYearDate = IF(NOT ISBLANK(LatestDate), EDATE(LatestDate, -12))
+			VAR CurrWage = [National Formal Median Wage (RM)]
+			VAR PrevWage =
+				CALCULATE(
+					MAX(fact_formal_wages_monthly[wages_median]),
+					REMOVEFILTERS(dim_date),
+					REMOVEFILTERS(dim_state),
+					dim_state[is_national] = 1,
+					fact_formal_wages_monthly[date] = PrevYearDate
+				)
+			RETURN
+			DIVIDE(CurrWage - PrevWage, PrevWage)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: 6948b8a6-c9a4-5b5d-a171-2c285d21b88f
+
+	measure 'State Formal Median Wage (RM)' =
+			VAR LatestDate = MAX(fact_formal_wages_monthly[date])
+			RETURN
+			IF(
+				HASONEVALUE(dim_state[state_name]) && SELECTEDVALUE(dim_state[is_national]) = 0 && NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_formal_wages_monthly[wages_median]),
+					fact_formal_wages_monthly[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: e8a69157-18b4-5bc7-8e30-12e8eafd1223
+
+	measure 'State Formal Wage YoY (%)' =
+			VAR LatestDate = MAX(fact_formal_wages_monthly[date])
+			VAR PrevYearDate = IF(NOT ISBLANK(LatestDate), EDATE(LatestDate, -12))
+			VAR CurrWage = [State Formal Median Wage (RM)]
+			VAR PrevWage =
+				IF(
+					HASONEVALUE(dim_state[state_name]) && SELECTEDVALUE(dim_state[is_national]) = 0 && NOT ISBLANK(PrevYearDate),
+					CALCULATE(
+						MAX(fact_formal_wages_monthly[wages_median]),
+						REMOVEFILTERS(dim_date),
+						fact_formal_wages_monthly[date] = PrevYearDate
+					)
+				)
+			RETURN
+			DIVIDE(CurrWage - PrevWage, PrevWage)
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: cc90e607-962a-593c-91f2-52d74df04403
+
+	measure 'State Premium vs National (RM)' =
+			VAR StateMed = [State Formal Median Wage (RM)]
+			VAR NatMed = [National Formal Median Wage (RM)]
+			RETURN
+			IF(NOT ISBLANK(StateMed) && NOT ISBLANK(NatMed), StateMed - NatMed)
+		formatString: +"RM "#,##0;-"RM "#,##0;"RM "0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: 5a6bedd6-f3c3-5daf-8b00-199432cfd65f
+
+	measure 'State Premium vs National (%)' =
+			DIVIDE([State Premium vs National (RM)], [National Formal Median Wage (RM)])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: bec38a80-dc12-5e77-93b4-090a9e919b1f
+
+	measure 'Formal Employees (Latest Snapshot)' =
+			VAR LatestDate = MAX(fact_formal_wages_monthly[date])
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				IF(
+					ISINSCOPE(dim_state[state_name]),
+					CALCULATE(SUM(fact_formal_wages_monthly[employees]), dim_state[is_national] = 0, fact_formal_wages_monthly[date] = LatestDate),
+					CALCULATE(SUM(fact_formal_wages_monthly[employees]), REMOVEFILTERS(dim_state), dim_state[is_national] = 1, fact_formal_wages_monthly[date] = LatestDate)
+				)
+			)
+		formatString: #,##0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: 1572f690-487d-5af3-8b3f-10dcf5b68764
+
+	measure 'KL Formal Median Wage (RM)' =
+			VAR LatestDate = CALCULATE(MAX(fact_formal_wages_monthly[date]), REMOVEFILTERS(dim_state))
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_formal_wages_monthly[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_code] = "KUL",
+					fact_formal_wages_monthly[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: 43eb2712-c034-594c-813c-b962cf9f9b5c
+
+	measure 'Selangor Formal Median Wage (RM)' =
+			VAR LatestDate = CALCULATE(MAX(fact_formal_wages_monthly[date]), REMOVEFILTERS(dim_state))
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_formal_wages_monthly[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_code] = "SGR",
+					fact_formal_wages_monthly[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 02. Formal Sector Wages (Monthly)
+		lineageTag: e638a0ac-a15d-5574-ae6f-c518d1937989
+
+	measure 'Annual Median Wage - Both (RM)' =
+			VAR LatestDate = MAX(fact_annual_wages_state_sex[date])
+			VAR TargetState = IF(HASONEVALUE(dim_state[state_name]), SELECTEDVALUE(dim_state[state_name]), "Malaysia")
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_annual_wages_state_sex[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_name] = TargetState,
+					fact_annual_wages_state_sex[sex] = "both",
+					fact_annual_wages_state_sex[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: b3662339-5d1b-53ee-ab6c-164e66a34b04
+
+	measure 'Annual Mean Wage - Both (RM)' =
+			VAR LatestDate = MAX(fact_annual_wages_state_sex[date])
+			VAR TargetState = IF(HASONEVALUE(dim_state[state_name]), SELECTEDVALUE(dim_state[state_name]), "Malaysia")
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_annual_wages_state_sex[wages_mean]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_name] = TargetState,
+					fact_annual_wages_state_sex[sex] = "both",
+					fact_annual_wages_state_sex[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: 0648b6e2-748d-592d-ad86-bd363a965c7a
+
+	measure 'Mean-to-Median Skewness Ratio' =
+			DIVIDE([Annual Mean Wage - Both (RM)], [Annual Median Wage - Both (RM)])
+		formatString: 0.00"x"
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: d9153ac7-ebf7-5f19-a2da-6f0b5633b590
+
+	measure 'Male Median Wage (RM)' =
+			VAR LatestDate = MAX(fact_annual_wages_state_sex[date])
+			VAR TargetState = IF(HASONEVALUE(dim_state[state_name]), SELECTEDVALUE(dim_state[state_name]), "Malaysia")
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_annual_wages_state_sex[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_name] = TargetState,
+					fact_annual_wages_state_sex[sex] = "male",
+					fact_annual_wages_state_sex[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: a77d397a-a000-5de3-afd8-c6b942a64ca2
+
+	measure 'Female Median Wage (RM)' =
+			VAR LatestDate = MAX(fact_annual_wages_state_sex[date])
+			VAR TargetState = IF(HASONEVALUE(dim_state[state_name]), SELECTEDVALUE(dim_state[state_name]), "Malaysia")
+			RETURN
+			IF(
+				NOT ISBLANK(LatestDate),
+				CALCULATE(
+					MAX(fact_annual_wages_state_sex[wages_median]),
+					REMOVEFILTERS(dim_state),
+					dim_state[state_name] = TargetState,
+					fact_annual_wages_state_sex[sex] = "female",
+					fact_annual_wages_state_sex[date] = LatestDate
+				)
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: e1a5df0c-ce72-50b6-b735-7a4e12c18d63
+
+	measure 'Gender Median Gap (M - F, RM)' =
+			VAR M = [Male Median Wage (RM)]
+			VAR F = [Female Median Wage (RM)]
+			RETURN
+			IF(NOT ISBLANK(M) && NOT ISBLANK(F), M - F)
+		formatString: +"RM "#,##0;-"RM "#,##0;"RM "0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: 57dc2987-6b10-5853-ac2e-60bed9c72461
+
+	measure 'Female-to-Male Median Ratio (%)' =
+			DIVIDE([Female Median Wage (RM)], [Male Median Wage (RM)])
+		formatString: 0.0%
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: d7ba640b-9d73-5bb9-9a6b-e026227fa4ca
+
+	measure 'State Annual Median (RM)' =
+			IF(
+				HASONEVALUE(dim_state[state_name]) && SELECTEDVALUE(dim_state[is_national]) = 0,
+				[Annual Median Wage - Both (RM)]
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: c6e5e467-89a3-5285-adcd-77eb9e6b432d
+
+	measure 'State Annual Male Median (RM)' =
+			IF(
+				HASONEVALUE(dim_state[state_name]) && SELECTEDVALUE(dim_state[is_national]) = 0,
+				[Male Median Wage (RM)]
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: f3543def-d3cc-5f53-b752-92d6dc66f4fd
+
+	measure 'State Annual Female Median (RM)' =
+			IF(
+				HASONEVALUE(dim_state[state_name]) && SELECTEDVALUE(dim_state[is_national]) = 0,
+				[Female Median Wage (RM)]
+			)
+		formatString: "RM "#,##0
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: a74d3d72-bcaf-55dd-bf25-11294fcc03c7
+
+	measure 'State Female-to-Male Ratio (%)' =
+			DIVIDE([State Annual Female Median (RM)], [State Annual Male Median (RM)])
+		formatString: 0.0%
+		displayFolder: 03. Annual Historical & Sex Wages (SWS)
+		lineageTag: c19a457d-262a-593e-b43a-b4e7c520e131
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 590102ac-b401-5723-8220-7e6e35eb473f
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+			let
+				Source = #table(type table [Placeholder = text], {})
+			in
+				Source
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

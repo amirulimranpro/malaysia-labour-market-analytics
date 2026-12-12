@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# AI agent & workspace files
+.gemini/
+.antigravity/
+**/.gemini/
+**/.antigravity/
+
+# Private interview, study & internal audit files
+interview-preparation/
+private_archive/
+*interview*
+*cheat_sheet*
+mock_interview*
+study_plan*
+MASTER_PLAN.md
+PROGRESS.md
+PORTFOLIO_AUDIT.md
+FINAL_VALIDATION_REPORT.md
+CHANGELOG.md
+
+# Environment, credentials & database config
+.env
+.env.*
+*.cnf
+my.cnf
+*credentials*
+*secret*
+
+# Excel temporary / lock files
+~$*.xlsx
+~$*.xls
+~$*.csv
+
+# Power BI temporary / local cache / backup files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/*.pbix.bak
+powerbi/_backup_blank_pbip/
+
+# Temporary & scratch files
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

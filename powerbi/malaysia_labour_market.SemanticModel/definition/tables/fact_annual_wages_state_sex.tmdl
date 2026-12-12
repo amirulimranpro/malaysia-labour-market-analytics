@@ -1,0 +1,121 @@
+table fact_annual_wages_state_sex
+	lineageTag: c529d899-da1e-592f-98c6-453d580997a4
+
+	column state
+		dataType: string
+		lineageTag: ef2f568a-ec3a-53a8-a8dc-80d2f54a2f69
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b8bb9867-a5e0-513b-adb3-205102416ae0
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sex
+		dataType: string
+		lineageTag: 384ec4e2-e7b1-5738-91b4-bc4b80b4c819
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column recipients
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 09b122a6-94e6-5ff7-abb2-69e7e0f11985
+		summarizeBy: none
+		sourceColumn: recipients
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_median
+		dataType: int64
+		formatString: "RM "#,##0
+		lineageTag: 671a6dde-a433-57ac-abef-d189a99ad323
+		summarizeBy: none
+		sourceColumn: wages_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_mean
+		dataType: int64
+		formatString: "RM "#,##0
+		lineageTag: 6e64a874-5844-576b-a664-d96ac1e57ab3
+		summarizeBy: none
+		sourceColumn: wages_mean
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f9a1a5da-b07d-59d7-8ca3-2420946f2060
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_code
+		dataType: string
+		lineageTag: 3c8f5e5c-8f2b-506c-ad23-5a587fdc9b48
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national
+		dataType: int64
+		formatString: 0
+		lineageTag: 65bd4b91-6948-53ec-92fa-3b2f467dc88a
+		summarizeBy: none
+		sourceColumn: is_national
+
+		annotation SummarizationSetBy = Automatic
+
+	column mean_to_median_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 0353d083-e82a-5aff-ad74-f675902fddd8
+		summarizeBy: none
+		sourceColumn: mean_to_median_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_median_yoy_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 1858e45d-d742-54f4-9fcb-e6b0226b9f46
+		summarizeBy: none
+		sourceColumn: wages_median_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_mean_yoy_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 860a76d0-7ce3-524c-b060-0e807cc997f9
+		summarizeBy: none
+		sourceColumn: wages_mean_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_annual_wages_state_sex = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_annual_wages_state_sex.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"date", type date}, {"sex", type text}, {"recipients", type number}, {"wages_median", Int64.Type}, {"wages_mean", Int64.Type}, {"year", Int64.Type}, {"state_code", type text}, {"is_national", Int64.Type}, {"mean_to_median_ratio", type number}, {"wages_median_yoy_pct", type number}, {"wages_mean_yoy_pct", type number}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

@@ -1,0 +1,293 @@
+{
+  "lfs_month": {
+    "name": "lfs_month",
+    "rows": 202,
+    "columns": [
+      "date",
+      "lf",
+      "lf_employed",
+      "lf_unemployed",
+      "lf_outside",
+      "p_rate",
+      "ep_ratio",
+      "u_rate"
+    ],
+    "dtypes": {
+      "date": "str",
+      "lf": "float64",
+      "lf_employed": "float64",
+      "lf_unemployed": "float64",
+      "lf_outside": "float64",
+      "p_rate": "float64",
+      "ep_ratio": "float64",
+      "u_rate": "float64"
+    },
+    "null_counts": {
+      "date": 0,
+      "lf": 0,
+      "lf_employed": 0,
+      "lf_unemployed": 0,
+      "lf_outside": 0,
+      "p_rate": 0,
+      "ep_ratio": 0,
+      "u_rate": 0
+    },
+    "unique_counts": {
+      "date": 202,
+      "lf": 202,
+      "lf_employed": 202,
+      "lf_unemployed": 193,
+      "lf_outside": 199,
+      "p_rate": 59,
+      "ep_ratio": 67,
+      "u_rate": 24
+    },
+    "exact_duplicates": 0,
+    "date_min": "2010-01-01",
+    "date_max": "2026-10-01",
+    "categorical_values": {},
+    "numeric_summary": {
+      "lf": {
+        "count": 202.0,
+        "mean": 15232.749,
+        "std": 1492.633,
+        "min": 12059.8,
+        "25%": 14268.85,
+        "50%": 15368.25,
+        "75%": 16622.075,
+        "max": 17610.9
+      },
+      "lf_employed": {
+        "count": 202.0,
+        "mean": 14713.261,
+        "std": 1427.574,
+        "min": 11632.3,
+        "25%": 13842.025,
+        "50%": 14857.9,
+        "75%": 16007.875,
+        "max": 17092.5
+      },
+      "lf_unemployed": {
+        "count": 202.0,
+        "mean": 519.491,
+        "std": 103.892,
+        "min": 346.8,
+        "25%": 441.125,
+        "50%": 512.75,
+        "75%": 554.0,
+        "max": 826.1
+      },
+      "lf_outside": {
+        "count": 202.0,
+        "mean": 7091.218,
+        "std": 173.741,
+        "min": 6557.3,
+        "25%": 6999.375,
+        "50%": 7104.85,
+        "75%": 7216.1,
+        "max": 7475.4
+      },
+      "p_rate": {
+        "count": 202.0,
+        "mean": 68.101,
+        "std": 1.993,
+        "min": 62.5,
+        "25%": 67.625,
+        "50%": 68.2,
+        "75%": 69.675,
+        "max": 71.0
+      },
+      "ep_ratio": {
+        "count": 202.0,
+        "mean": 65.787,
+        "std": 1.922,
+        "min": 60.3,
+        "25%": 65.2,
+        "50%": 65.8,
+        "75%": 67.075,
+        "max": 68.9
+      },
+      "u_rate": {
+        "count": 202.0,
+        "mean": 3.392,
+        "std": 0.517,
+        "min": 2.6,
+        "25%": 3.1,
+        "50%": 3.3,
+        "75%": 3.475,
+        "max": 5.3
+      }
+    }
+  },
+  "formal_wages_state": {
+    "name": "formal_wages_state",
+    "rows": 918,
+    "columns": [
+      "state",
+      "date",
+      "employees",
+      "wages_median"
+    ],
+    "dtypes": {
+      "state": "str",
+      "date": "str",
+      "employees": "int64",
+      "wages_median": "int64"
+    },
+    "null_counts": {
+      "state": 0,
+      "date": 0,
+      "employees": 0,
+      "wages_median": 0
+    },
+    "unique_counts": {
+      "state": 17,
+      "date": 54,
+      "employees": 754,
+      "wages_median": 179
+    },
+    "exact_duplicates": 0,
+    "date_min": "2022-01-01",
+    "date_max": "2026-06-01",
+    "categorical_values": {
+      "state": [
+        "Johor",
+        "Kedah",
+        "Kelantan",
+        "Malaysia",
+        "Melaka",
+        "Negeri Sembilan",
+        "Pahang",
+        "Perak",
+        "Perlis",
+        "Pulau Pinang",
+        "Sabah",
+        "Sarawak",
+        "Selangor",
+        "Terengganu",
+        "W.P. Kuala Lumpur",
+        "W.P. Labuan",
+        "W.P. Putrajaya"
+      ]
+    },
+    "numeric_summary": {
+      "employees": {
+        "count": 918.0,
+        "mean": 793381.623,
+        "std": 1568459.493,
+        "min": 16000.0,
+        "25%": 139175.0,
+        "50%": 242900.0,
+        "75%": 553225.0,
+        "max": 7196639.0
+      },
+      "wages_median": {
+        "count": 918.0,
+        "mean": 2338.941,
+        "std": 591.772,
+        "min": 1389.0,
+        "25%": 1900.0,
+        "50%": 2200.0,
+        "75%": 2600.0,
+        "max": 4527.0
+      }
+    }
+  },
+  "wages_state": {
+    "name": "wages_state",
+    "rows": 816,
+    "columns": [
+      "state",
+      "date",
+      "sex",
+      "recipients",
+      "wages_median",
+      "wages_mean"
+    ],
+    "dtypes": {
+      "state": "str",
+      "date": "str",
+      "sex": "str",
+      "recipients": "float64",
+      "wages_median": "int64",
+      "wages_mean": "int64"
+    },
+    "null_counts": {
+      "state": 0,
+      "date": 0,
+      "sex": 0,
+      "recipients": 0,
+      "wages_median": 0,
+      "wages_mean": 0
+    },
+    "unique_counts": {
+      "state": 17,
+      "date": 16,
+      "sex": 3,
+      "recipients": 760,
+      "wages_median": 443,
+      "wages_mean": 716
+    },
+    "exact_duplicates": 0,
+    "date_min": "2010-01-01",
+    "date_max": "2025-01-01",
+    "categorical_values": {
+      "state": [
+        "Johor",
+        "Kedah",
+        "Kelantan",
+        "Malaysia",
+        "Melaka",
+        "Negeri Sembilan",
+        "Pahang",
+        "Perak",
+        "Perlis",
+        "Pulau Pinang",
+        "Sabah",
+        "Sarawak",
+        "Selangor",
+        "Terengganu",
+        "W.P. Kuala Lumpur",
+        "W.P. Labuan",
+        "W.P. Putrajaya"
+      ],
+      "sex": [
+        "both",
+        "female",
+        "male"
+      ]
+    },
+    "numeric_summary": {
+      "recipients": {
+        "count": 816.0,
+        "mean": 697.132,
+        "std": 1475.026,
+        "min": 9.6,
+        "25%": 141.375,
+        "50%": 283.4,
+        "75%": 556.45,
+        "max": 10381.6
+      },
+      "wages_median": {
+        "count": 816.0,
+        "mean": 2027.765,
+        "std": 683.584,
+        "min": 900.0,
+        "25%": 1525.25,
+        "50%": 1950.5,
+        "75%": 2386.5,
+        "max": 4932.0
+      },
+      "wages_mean": {
+        "count": 816.0,
+        "mean": 2744.893,
+        "std": 788.805,
+        "min": 1429.0,
+        "25%": 2118.0,
+        "50%": 2675.0,
+        "75%": 3193.5,
+        "max": 5733.0
+      }
+    }
+  }
+}

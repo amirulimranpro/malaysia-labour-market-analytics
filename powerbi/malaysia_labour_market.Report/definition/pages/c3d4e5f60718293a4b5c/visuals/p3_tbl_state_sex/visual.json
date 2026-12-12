@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.7.0/schema.json",
+  "name": "p3_tbl_state_sex",
+  "position": {
+    "x": 656,
+    "y": 184,
+    "z": 4200,
+    "width": 608,
+    "height": 488,
+    "tabOrder": 4200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_state"
+                    }
+                  },
+                  "Property": "state_name"
+                }
+              },
+              "queryRef": "dim_state.state_name",
+              "nativeQueryRef": "State / Territory",
+              "displayName": "State / Territory"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Annual Median (RM)"
+                }
+              },
+              "queryRef": "_Measures.State Annual Median (RM)",
+              "nativeQueryRef": "Both Median",
+              "displayName": "Both Median"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Annual Male Median (RM)"
+                }
+              },
+              "queryRef": "_Measures.State Annual Male Median (RM)",
+              "nativeQueryRef": "Male Median",
+              "displayName": "Male Median"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Annual Female Median (RM)"
+                }
+              },
+              "queryRef": "_Measures.State Annual Female Median (RM)",
+              "nativeQueryRef": "Female Median",
+              "displayName": "Female Median"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "State Female-to-Male Ratio (%)"
+                }
+              },
+              "queryRef": "_Measures.State Female-to-Male Ratio (%)",
+              "nativeQueryRef": "F / M Ratio",
+              "displayName": "F / M Ratio"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "State Annual Median (RM)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'State-Level Median Wages & Gender Parity (Latest Selected Year)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Excludes national row; note W.P. Putrajaya #1 (RM 4,828) due to federal civil service residence'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "row_counts": {
+    "dim_state": 17,
+    "dim_date": 202,
+    "fact_lfs_monthly_raw": 202,
+    "fact_lfs_monthly_clean": 202,
+    "fact_formal_wages_raw": 918,
+    "fact_formal_wages_clean": 918,
+    "fact_annual_wages_raw": 816,
+    "fact_annual_wages_clean": 816
+  },
+  "integrity_checks": {
+    "unmapped_states_fws": 0,
+    "unmapped_states_ws": 0,
+    "fws_my_minus_sum_states_min": -300,
+    "fws_my_minus_sum_states_max": 300,
+    "fws_my_minus_sum_states_latest": 0,
+    "ws_my_minus_sum_states_max_abs_k": 0.2,
+    "ws_both_minus_male_plus_female_max_abs_k": 0.9,
+    "ws_rows_where_mean_lt_median": 0,
+    "lfs_census_break_dec24_to_jan25": {
+      "dec2024_lf_k": 17168.4,
+      "jan2025_lf_k": 17093.4,
+      "lf_mom_change_k": -75.0,
+      "dec2024_emp_k": 16629.9,
+      "jan2025_emp_k": 16561.2,
+      "emp_mom_change_k": -68.7,
+      "dec2024_u_rate": 3.1,
+      "jan2025_u_rate": 3.1,
+      "u_rate_mom_pp": 0.0,
+      "dec2024_p_rate": 70.6,
+      "jan2025_p_rate": 70.6
+    }
+  },
+  "verified_business_metrics": {
+    "lfs_first_month": {
+      "date": "2010-01-01",
+      "lf_k": 12367.9,
+      "employed_k": 11931.2,
+      "unemployed_k": 436.7,
+      "u_rate": 3.5,
+      "p_rate": 64.1
+    },
+    "lfs_latest_month": {
+      "date": "2026-10-01",
+      "lf_k": 17406.8,
+      "employed_k": 16890.1,
+      "unemployed_k": 516.7,
+      "u_rate": 3.0,
+      "p_rate": 71.0,
+      "u_rate_yoy_pp": 0.0,
+      "employed_yoy_pct": 1.04
+    },
+    "lfs_peak_unemployment": {
+      "date": "2020-05-01",
+      "u_rate": 5.3,
+      "unemployed_k": 826.1
+    },
+    "lfs_lowest_unemployment": {
+      "date": "2012-08-01",
+      "u_rate": 2.6
+    },
+    "lfs_pre_covid_dec2019": {
+      "date": "2019-12-01",
+      "u_rate": 3.3,
+      "employed_k": 15286.0
+    },
+    "formal_wages_latest_date": "2026-06-01",
+    "formal_wages_prev_year_date": "2025-06-01",
+    "formal_wages_national_latest": {
+      "employees": 7196639,
+      "wages_median_rm": 3000,
+      "yoy_pct": 4.75
+    },
+    "formal_wages_kl_vs_selangor_vs_my": {
+      "W.P. Kuala Lumpur": {
+        "wages_median_rm": 4245,
+        "premium_vs_my_rm": 1245,
+        "premium_vs_my_pct": 41.5,
+        "yoy_pct": 4.45,
+        "employees": 1470589
+      },
+      "Selangor": {
+        "wages_median_rm": 3245,
+        "premium_vs_my_rm": 245,
+        "premium_vs_my_pct": 8.17,
+        "yoy_pct": 3.18,
+        "employees": 2033500
+      },
+      "W.P. Putrajaya": {
+        "wages_median_rm": 2700,
+        "yoy_pct": 5.3,
+        "employees": 32787
+      }
+    },
+    "formal_wages_top5_states_latest": [
+      {
+        "state": "W.P. Kuala Lumpur",
+        "wages_median": 4245,
+        "wages_median_yoy_pct": 4.45,
+        "employees": 1470589
+      },
+      {
+        "state": "Selangor",
+        "wages_median": 3245,
+        "wages_median_yoy_pct": 3.18,
+        "employees": 2033500
+      },
+      {
+        "state": "Pulau Pinang",
+        "wages_median": 3000,
+        "wages_median_yoy_pct": 2.49,
+        "employees": 585196
+      },
+      {
+        "state": "Johor",
+        "wages_median": 2727,
+        "wages_median_yoy_pct": 4.88,
+        "employees": 776158
+      },
+      {
+        "state": "W.P. Putrajaya",
+        "wages_median": 2700,
+        "wages_median_yoy_pct": 5.3,
+        "employees": 32787
+      }
+    ],
+    "formal_wages_bottom5_states_latest": [
+      {
+        "state": "W.P. Labuan",
+        "wages_median": 2145,
+        "wages_median_yoy_pct": 2.14,
+        "employees": 18777
+      },
+      {
+        "state": "Kedah",
+        "wages_median": 2064,
+        "wages_median_yoy_pct": 3.2,
+        "employees": 257276
+      },
+      {
+        "state": "Sabah",
+        "wages_median": 2045,
+        "wages_median_yoy_pct": 2.25,
+        "employees": 365840
+      },
+      {
+        "state": "Perlis",
+        "wages_median": 1864,
+        "wages_median_yoy_pct": 3.56,
+        "employees": 19085
+      },
+      {
+        "state": "Kelantan",
+        "wages_median": 1827,
+        "wages_median_yoy_pct": 3.57,
+        "employees": 98027
+      }
+    ],
+    "formal_wages_top5_yoy_growth_latest": [
+      {
+        "state": "W.P. Putrajaya",
+        "wages_median": 2700,
+        "wages_median_yoy_pct": 5.3
+      },
+      {
+        "state": "Johor",
+        "wages_median": 2727,
+        "wages_median_yoy_pct": 4.88
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "wages_median": 4245,
+        "wages_median_yoy_pct": 4.45
+      },
+      {
+        "state": "Perak",
+        "wages_median": 2264,
+        "wages_median_yoy_pct": 4.09
+      },
+      {
+        "state": "Melaka",
+        "wages_median": 2645,
+        "wages_median_yoy_pct": 3.93
+      }
+    ],
+    "annual_wages_national_2010_vs_2025": {
+      "2010_median_rm": 1500,
+      "2010_mean_rm": 1936,
+      "2025_median_rm": 2940,
+      "2025_mean_rm": 3803,
+      "median_total_growth_pct": 96.0,
+      "mean_total_growth_pct": 96.44,
+      "median_cagr_pct": 4.59,
+      "mean_cagr_pct": 4.6
+    },
+    "annual_wages_sex_comparison_national": {
+      "2010_male_median": 1500,
+      "2010_female_median": 1498,
+      "2010_male_mean": 2003,
+      "2010_female_mean": 1825,
+      "2025_male_median": 3014,
+      "2025_female_median": 2788,
+      "2025_male_mean": 3921,
+      "2025_female_mean": 3635,
+      "2025_median_gap_m_minus_f_rm": 226,
+      "2025_mean_gap_m_minus_f_rm": 286,
+      "2025_female_to_male_median_pct": 92.5,
+      "2025_female_to_male_mean_pct": 92.71
+    },
+    "annual_wages_2025_top5_states_both": [
+      {
+        "state": "W.P. Putrajaya",
+        "wages_median": 4828,
+        "wages_mean": 5417,
+        "recipients": 39.0
+      },
+      {
+        "state": "W.P. Kuala Lumpur",
+        "wages_median": 3938,
+        "wages_mean": 4955,
+        "recipients": 769.7
+      },
+      {
+        "state": "Selangor",
+        "wages_median": 3547,
+        "wages_mean": 4258,
+        "recipients": 2653.7
+      },
+      {
+        "state": "Pulau Pinang",
+        "wages_median": 3107,
+        "wages_mean": 3912,
+        "recipients": 648.8
+      },
+      {
+        "state": "Melaka",
+        "wages_median": 2773,
+        "wages_mean": 3549,
+        "recipients": 351.9
+      }
+    ]
+  }
+}

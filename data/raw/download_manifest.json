@@ -1,0 +1,43 @@
+{
+  "retrieved_at_utc": "2026-12-11T20:59:31.917683+00:00",
+  "provider": "Department of Statistics Malaysia (DOSM) via data.gov.my",
+  "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "files": [
+    {
+      "id": "lfs_month",
+      "name": "Monthly Principal Labour Force Statistics",
+      "catalogue_url": "https://data.gov.my/data-catalogue/lfs_month",
+      "csv_url": "https://storage.dosm.gov.my/labour/lfs_month.csv",
+      "filename": "lfs_month.csv",
+      "status": "downloaded",
+      "http_status": 200,
+      "last_modified": "Fri, 11 Dec 2026 04:20:00 GMT",
+      "bytes": 10976,
+      "sha256": "bc19a299fc612e5da82d93690890321ebede63ab43bbddf92210778e44adb8d6"
+    },
+    {
+      "id": "formal_wages_state",
+      "name": "Monthly Formal Sector Wages by State",
+      "catalogue_url": "https://data.gov.my/data-catalogue/formal_wages_state",
+      "csv_url": "https://storage.dosm.gov.my/labour/formal_wages_state.csv",
+      "filename": "formal_wages_state.csv",
+      "status": "downloaded",
+      "http_status": 200,
+      "last_modified": "Tue, 27 Oct 2026 04:26:21 GMT",
+      "bytes": 30004,
+      "sha256": "f6159ee5980d06c312ce6fce7d1df52b97d897e5e006dfbcc04d54337309b37e"
+    },
+    {
+      "id": "wages_state",
+      "name": "Annual Salaries & Wages by State & Sex",
+      "catalogue_url": "https://data.gov.my/data-catalogue/wages_state",
+      "csv_url": "https://storage.dosm.gov.my/labour/wages_state.csv",
+      "filename": "wages_state.csv",
+      "status": "downloaded",
+      "http_status": 200,
+      "last_modified": "Sat, 17 Oct 2026 09:43:48 GMT",
+      "bytes": 34565,
+      "sha256": "5cbb63c087f077ba1030cfc46d27134b7651ed79ac87621c2def45866f017dea"
+    }
+  ]
+}

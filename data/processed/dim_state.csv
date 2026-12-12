@@ -1,0 +1,18 @@
+state_code,state_name,geo_level,macro_region,sub_region,is_national,is_klang_valley_core
+MY,Malaysia,National,National,National,1,0
+JHR,Johor,State,Peninsular Malaysia,Southern,0,0
+KDH,Kedah,State,Peninsular Malaysia,Northern,0,0
+KTN,Kelantan,State,Peninsular Malaysia,East Coast,0,0
+MLK,Melaka,State,Peninsular Malaysia,Southern,0,0
+NSN,Negeri Sembilan,State,Peninsular Malaysia,Southern,0,0
+PHG,Pahang,State,Peninsular Malaysia,East Coast,0,0
+PRK,Perak,State,Peninsular Malaysia,Northern,0,0
+PLS,Perlis,State,Peninsular Malaysia,Northern,0,0
+PNG,Pulau Pinang,State,Peninsular Malaysia,Northern,0,0
+SBH,Sabah,State,East Malaysia,Borneo,0,0
+SWK,Sarawak,State,East Malaysia,Borneo,0,0
+SGR,Selangor,State,Peninsular Malaysia,Central,0,1
+TRG,Terengganu,State,Peninsular Malaysia,East Coast,0,0
+KUL,W.P. Kuala Lumpur,Federal Territory,Peninsular Malaysia,Central,0,1
+LBN,W.P. Labuan,Federal Territory,East Malaysia,Borneo,0,0
+PJY,W.P. Putrajaya,Federal Territory,Peninsular Malaysia,Central,0,1

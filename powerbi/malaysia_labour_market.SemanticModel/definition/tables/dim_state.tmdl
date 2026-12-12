@@ -1,0 +1,75 @@
+table dim_state
+	lineageTag: 4bcd1703-8550-5783-a7b5-1344579696bd
+
+	column state_code
+		dataType: string
+		isKey
+		lineageTag: 16f3530d-087b-591a-b489-8a4e8227b8ab
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: c0d870a0-9af2-551f-98c9-e9c493bb671a
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_level
+		dataType: string
+		lineageTag: ba48cfb1-fda1-5175-9fb6-b841e0d19ba3
+		summarizeBy: none
+		sourceColumn: geo_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column macro_region
+		dataType: string
+		lineageTag: 9a523b1e-9bcc-51e4-a1d6-51c2782df5c5
+		summarizeBy: none
+		sourceColumn: macro_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_region
+		dataType: string
+		lineageTag: 47d5d5bd-8a7b-5220-a0df-be4697e5af53
+		summarizeBy: none
+		sourceColumn: sub_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national
+		dataType: int64
+		formatString: 0
+		lineageTag: e05c7885-139d-56cc-abec-c825f26ad15e
+		summarizeBy: none
+		sourceColumn: is_national
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_klang_valley_core
+		dataType: int64
+		formatString: 0
+		lineageTag: 215995de-0607-579d-b3a8-e6f181f88088
+		summarizeBy: none
+		sourceColumn: is_klang_valley_core
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\dim_state.csv"), [Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state_code", type text}, {"state_name", type text}, {"geo_level", type text}, {"macro_region", type text}, {"sub_region", type text}, {"is_national", Int64.Type}, {"is_klang_valley_core", Int64.Type}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

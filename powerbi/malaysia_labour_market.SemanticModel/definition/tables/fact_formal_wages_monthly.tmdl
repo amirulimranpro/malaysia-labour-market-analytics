@@ -1,0 +1,104 @@
+table fact_formal_wages_monthly
+	lineageTag: c52399a9-f4c9-5be7-80d8-441d8db1d268
+
+	column state
+		dataType: string
+		lineageTag: 7651d690-ea6a-53e9-9d1a-39b6716c8edd
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2e7cfb0d-4da6-52e5-80a5-101e86109252
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column employees
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 73cd8240-a98e-52ba-8ca8-4082c793829c
+		summarizeBy: none
+		sourceColumn: employees
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_median
+		dataType: int64
+		formatString: "RM "#,##0
+		lineageTag: 100d235b-7c55-556d-a39c-e0f0316e25ee
+		summarizeBy: none
+		sourceColumn: wages_median
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_code
+		dataType: string
+		lineageTag: 53e469ae-4c95-55b1-831c-acd44e406851
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national
+		dataType: int64
+		formatString: 0
+		lineageTag: 723df878-441a-5e47-a1a3-2c96fea4a082
+		summarizeBy: none
+		sourceColumn: is_national
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 29ece824-c8ea-5a0a-a81c-635857b5f2d7
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 58134148-33e5-5260-b740-34e7a1069179
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column wages_median_yoy_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 0d777243-7341-5949-833a-8e48ac56209b
+		summarizeBy: none
+		sourceColumn: wages_median_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column employees_yoy_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: b9839db0-bd4d-5610-b964-85a7c6c0dfad
+		summarizeBy: none
+		sourceColumn: employees_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_formal_wages_monthly = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_formal_wages_monthly.csv"), [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"state", type text}, {"date", type date}, {"employees", Int64.Type}, {"wages_median", Int64.Type}, {"state_code", type text}, {"is_national", Int64.Type}, {"year", Int64.Type}, {"month_num", Int64.Type}, {"wages_median_yoy_pct", type number}, {"employees_yoy_pct", type number}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table

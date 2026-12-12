@@ -1,0 +1,141 @@
+table fact_lfs_monthly
+	lineageTag: 5fbd3ec1-d674-5b33-9198-9a567de27de1
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 662c7b75-047e-5b02-ad0f-b0c8223edb51
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+		annotation UnderlyingDateTimeDataType = Date
+
+	column lf
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7711d352-fb3c-5b9e-bcc2-ca7175bf91b7
+		summarizeBy: none
+		sourceColumn: lf
+
+		annotation SummarizationSetBy = Automatic
+
+	column lf_employed
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4f9718ad-8c0a-5db4-972e-67092c24e636
+		summarizeBy: none
+		sourceColumn: lf_employed
+
+		annotation SummarizationSetBy = Automatic
+
+	column lf_unemployed
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b0b7360b-84c7-567b-bfc8-55d38829581f
+		summarizeBy: none
+		sourceColumn: lf_unemployed
+
+		annotation SummarizationSetBy = Automatic
+
+	column lf_outside
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 99209eba-abd5-55fc-9dc7-2103c21cf703
+		summarizeBy: none
+		sourceColumn: lf_outside
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_rate
+		dataType: double
+		formatString: 0.0
+		lineageTag: 24007859-e878-5d05-9cf5-5e28bb1c10ae
+		summarizeBy: none
+		sourceColumn: p_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ep_ratio
+		dataType: double
+		formatString: 0.0
+		lineageTag: 92345533-b544-5cbf-843b-2816c2dcf1d2
+		summarizeBy: none
+		sourceColumn: ep_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column u_rate
+		dataType: double
+		formatString: 0.0
+		lineageTag: c915edb7-dd0c-50b0-b52c-0be9c65a5bc5
+		summarizeBy: none
+		sourceColumn: u_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: efa7f023-1404-5716-9857-7b2272a48578
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: a6605628-99ec-59df-90b3-7791b21f7d54
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column census_benchmark
+		dataType: string
+		lineageTag: ffc09b98-a9a5-5ef9-9297-176317dde287
+		summarizeBy: none
+		sourceColumn: census_benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column working_age_pop_k
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: c86e1256-3ab1-5b55-a6fb-63443f5c309b
+		summarizeBy: none
+		sourceColumn: working_age_pop_k
+
+		annotation SummarizationSetBy = Automatic
+
+	column u_rate_yoy_pp
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: a19385ff-d75f-58f7-bba8-c0f47b7d5f10
+		summarizeBy: none
+		sourceColumn: u_rate_yoy_pp
+
+		annotation SummarizationSetBy = Automatic
+
+	column lf_employed_yoy_pct
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 968b2801-044a-580f-a4a6-8550c0407a29
+		summarizeBy: none
+		sourceColumn: lf_employed_yoy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_lfs_monthly = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolderPath & "\fact_lfs_monthly.csv"), [Delimiter=",", Columns=14, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				#"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				#"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"date", type date}, {"lf", type number}, {"lf_employed", type number}, {"lf_unemployed", type number}, {"lf_outside", type number}, {"p_rate", type number}, {"ep_ratio", type number}, {"u_rate", type number}, {"year", Int64.Type}, {"month_num", Int64.Type}, {"census_benchmark", type text}, {"working_age_pop_k", type number}, {"u_rate_yoy_pp", type number}, {"lf_employed_yoy_pct", type number}})
+			in
+				#"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+	annotation PBI_ResultType = Table
