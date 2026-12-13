@@ -32,13 +32,46 @@ Source metadata and column definitions: [`data/DATA_SOURCES.md`](data/DATA_SOURC
 ---
 
 ## 4. Analysis and Dashboard
-1. **Excel Data Preparation:** Profiled raw CSVs for missing values, duplicates, and rounding variances, separating `is_national = 1` (`Malaysia`) from the 16 states and territories in [`excel/malaysia_labour_market_cleaning_and_qa.xlsx`](excel/malaysia_labour_market_cleaning_and_qa.xlsx) ([cleaning log](docs/cleaning_log.md)).
-2. **SQL Data Analysis:** Loaded five Star Schema tables into MySQL (`sql/01`–`02`), verified row counts and the Jan 2025 census break (`sql/03`), and answered 8 business questions in [`sql/04_exploratory_analysis.sql`](sql/04_exploratory_analysis.sql) and [`sql/05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql).
-3. **Power BI Modelling:** Linked all three fact tables solely through conformed `dim_date` (`202` months) and `dim_state` (`17` rows), guarding median measures with `HASONEVALUE` and stock employment measures with `MAX(date)` ([`powerbi/POWER_BI_GUIDE.md`](powerbi/POWER_BI_GUIDE.md)).
-4. **Dashboards:** Three report pages covering national employment trends, regional formal wages vs. the `RM 3,000` benchmark, and 2010–2025 mean/median and sex wage differences:
+1. **Excel Data Preparation:** Profiled raw CSVs for missing values, duplicates, and rounding variances, separating `is_national = 1` (`Malaysia`) from the 16 states and territories in [`excel/malaysia_labour_market_cleaning_and_qa.xlsx`](excel/malaysia_labour_market_cleaning_and_qa.xlsx) ([cleaning log](docs/cleaning_log.md) • [formula validation checks](screenshots/excel/01_data_quality_checks.jpg)).
+
+![Excel PivotTable — Formal Median Wages by State (June 2026)](screenshots/excel/02_pivottable_formal_wages.jpg)
+2. **Power BI Modelling & Report Pages:** Linked all three fact tables solely through conformed `dim_date` (`202` months) and `dim_state` (`17` rows), guarding median measures with `HASONEVALUE` and stock employment measures with `MAX(date)` ([`powerbi/POWER_BI_GUIDE.md`](powerbi/POWER_BI_GUIDE.md)). Completed pages in `screenshots/powerbi/`:
    - [Page 1 — Executive Overview](screenshots/powerbi/page1_executive_overview.jpg)
    - [Page 2 — Regional Wage Analysis](screenshots/powerbi/page2_regional_wages.jpg)
    - [Page 3 — Historical & Demographic Analysis](screenshots/powerbi/page3_historical_demographic.jpg)
+3. **SQL Data Analysis:** Loaded five Star Schema tables into MySQL ([`01_create_schema_and_tables.sql`](sql/01_create_schema_and_tables.sql), [`02_load_data.sql`](sql/02_load_data.sql)), verified row counts and the Jan 2025 census break ([`03_data_validation_checks.sql`](sql/03_data_validation_checks.sql)), and answered all 8 business questions in [`04_exploratory_analysis.sql`](sql/04_exploratory_analysis.sql) and [`05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql).
+
+Example query from [`sql/05_business_analysis_queries.sql`](sql/05_business_analysis_queries.sql) ranking states by YoY formal-sector median wage growth using `LAG(..., 12)` and `DENSE_RANK()`:
+
+```sql
+WITH yoy_calc AS (
+    SELECT
+        f.state_code,
+        d.state_name,
+        d.macro_region,
+        f.date,
+        f.wages_median,
+        LAG(f.wages_median, 12) OVER (PARTITION BY f.state_code ORDER BY f.date) AS wages_median_prev_yr,
+        f.employees,
+        LAG(f.employees, 12)    OVER (PARTITION BY f.state_code ORDER BY f.date) AS employees_prev_yr
+    FROM fact_formal_wages_monthly f
+    JOIN dim_state d ON f.state_code = d.state_code
+    WHERE d.is_national = 0
+)
+SELECT
+    DENSE_RANK() OVER (ORDER BY ((wages_median - wages_median_prev_yr) / wages_median_prev_yr) DESC) AS growth_rank,
+    state_name,
+    macro_region,
+    date                                                                        AS reference_month,
+    wages_median_prev_yr                                                        AS prev_yr_median_rm,
+    wages_median                                                                AS current_median_rm,
+    (wages_median - wages_median_prev_yr)                                       AS yoy_change_rm,
+    ROUND(((wages_median - wages_median_prev_yr) / wages_median_prev_yr) * 100, 2) AS wages_yoy_growth_pct,
+    ROUND(((employees - employees_prev_yr) / employees_prev_yr) * 100, 2)       AS employees_yoy_growth_pct
+FROM yoy_calc
+WHERE date = (SELECT MAX(date) FROM fact_formal_wages_monthly)
+ORDER BY growth_rank, current_median_rm DESC;
+```
 
 ---
 
@@ -92,6 +125,7 @@ malaysia-labour-market-analytics/
 ├── powerbi/                  # PBIP/TMDL/PBIR project, theme & POWER_BI_GUIDE.md
 ├── python/                   # Core Pandas scripts & requirements.txt
 ├── screenshots/
+│   ├── excel/                # Excel formula validation & PivotTable screenshots
 │   └── powerbi/              # Verified Power BI report screenshots (Pages 1-3)
 ├── sql/                      # MySQL 8 schema, relative load script, validation & analysis queries
 └── README.md
